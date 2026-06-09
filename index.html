@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>มีไรจะบอก</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top left, #ffe2f1 0%, #ffd4e8 45%, #f7f1ff 100%);
+      color: #4a203d;
+      font-family: "Sarabun", "Segoe UI", sans-serif;
+    }
+    .card {
+      width: min(100%, 780px);
+      padding: 36px 32px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 32px;
+      box-shadow: 0 24px 70px rgba(120, 35, 120, 0.14);
+      text-align: center;
+      backdrop-filter: blur(12px);
+    }
+    .heart {
+      width: 120px;
+      height: 120px;
+      position: relative;
+      margin: 0 auto 24px;
+      transform: rotate(-45deg);
+      animation: beat 1.2s ease-in-out infinite;
+    }
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      background: linear-gradient(135deg, #ff86b7 0%, #ff4778 100%);
+      border-radius: 50%;
+      top: 0;
+      left: 0;
+    }
+    .heart::after {
+      left: 50%;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      letter-spacing: 0.04em;
+      animation: fadeIn 0.9s ease both;
+    }
+    p {
+      margin: 18px auto 26px;
+      max-width: 680px;
+      line-height: 1.8;
+      font-size: 1.12rem;
+      color: #5c2d53;
+    }
+    .button {
+      border: none;
+      border-radius: 999px;
+      padding: 14px 28px;
+      background: linear-gradient(135deg, #ff86b7 0%, #ff4778 100%);
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 16px 30px rgba(255, 100, 170, 0.25);
+    }
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 34px rgba(255, 100, 170, 0.35);
+    }
+    .message {
+      margin-top: 28px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      padding: 22px 22px 20px;
+      border-radius: 24px;
+      background: rgba(255, 244, 250, 0.9);
+      border: 1px solid rgba(255, 134, 183, 0.28);
+    }
+    .message.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @keyframes beat {
+      0%, 100% { transform: rotate(-45deg) scale(1); }
+      50% { transform: rotate(-45deg) scale(1.08); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="heart"></div>
+    <h1>รู้มั้ย</h1>
+    <p>มีไรจะบอก</p>
+    <button class="button" id="showButton">แสดงข้อความ</button>
+    <div class="message" id="loveMessage">
+      <p>ควยไร ไก่ตูนหมูเด้ง</p>
+    </div>
+  </div>
+  <script>
+    const button = document.getElementById('showButton');
+    const message = document.getElementById('loveMessage');
+    button.addEventListener('click', () => {
+      const visible = message.classList.toggle('show');
+      button.textContent = visible ? 'กดดูอ้วน' : 'กดดูอ้วน';
+    });
+  </script>
+</body>
+</html>
